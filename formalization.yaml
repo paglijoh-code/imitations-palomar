@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sequences that imitate the Kolakoski sequence and what they rule out"
+  description: >-
+    The Kolakoski sequence 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, ... is the sequence over {1, 2} that begins with 1
+    and is its own sequence of run lengths. Whether its letters have frequencies, and whether every factor
+    allowed by the run-length rule occurs, is open. This project proves four theorems, except for one
+    sentence of Theorem A, about other words that share some of its properties. (A) A cube-free word over
+    {1, 2} obeys the run-length rule on whole rows at a set of heights of uniform density one, and yet its
+    mean falls by a fixed amount infinitely often. (B) A word with the cyclic run colours 3, 4, 2, 1 equals
+    its run-length sequence and has transitive letter moves at every depth, but omits an allowed factor. (C)
+    A word over {9, 12, 31} equals its run-length sequence and has distinct parity histories; the change of
+    its mean in one expansion tends to zero, but the means have the limit points [14, 15]. (D) A further
+    word has transitive moves, a missing allowed factor, repeated parity histories and no marked square.
+    Nothing is proved about the frequencies or the factors of the Kolakoski sequence itself. Discovery,
+    paper and Lean files were made with AI tools, directed by the author. No person has checked the proof
+    line by line.
+  authors:
+    - "Johnny Paglino"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Johnny Paglino"
+
+classification:
+  arxiv: ["math.CO", "math.DS"]
+  msc2020: ["68R15", "11B83"]
+
+sources:
+  - title: "Sequences that imitate the Kolakoski sequence and what they rule out"
+    authors:
+      - "Johnny Paglino"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      The paper is dated December 2026 and is not published. The author's ORCID is 0009-0004-6768-9612. The
+      author of the paper is also the author of this formalization.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/paglijoh-code/kolakoski-results"
+    relationship: "adapts"
+    note: >-
+      Folder lean, by the same author. The files Words and Sequence, on the runs of the Kolakoski sequence,
+      are taken from there. The proofs of the theorems of this paper are new.
+
+status:
+  scope: >-
+    Formalized with full proofs: Theorems B, C and D, Lemma 1, the bijectivity of the letter moves and the
+    step from one cut to the next in Section 2, and Theorem A except for one sentence. Not formalized: the
+    sentence in Theorem A that the word can have polynomial factor complexity; formula (1.1), the two
+    descriptions of smooth words, and the remark that a witness needs freedom only at the last step, in
+    Section 1; the remark on inverses and the statements about the groups L_s in Section 2, including (2.2);
+    Section 6 with its table of properties, the complexity arguments and the remarks on scope; the remarks
+    in Section 3 that are not part of Theorem D; and the lemmas of Section 5 and the finite checks of the
+    appendix in the form of the paper, which a shorter argument replaces.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean files from the written proof and checked them with Lean 4.36.0 and
+        Mathlib v4.36.0. They were then moved to Lean's module system, and the statement file, the
+        connection to it and the documentation were added.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "one local computer for the Lean checks"
+      prompting_notes: >-
+        The agents were asked to formalize the statements of the paper, without sorry, native_decide or added
+        axioms, and to name openly what is not proved.
+  spend_usd: "subscription-based"
+  notes: >-
+    The results were discovered with AI research tools, directed by the author. The text of the paper was
+    written mainly by AI tools. The Lean files and this metadata were written by AI tools. The author
+    chose the goals and is responsible for the publication.
+
+fidelity:
+  divergences: >-
+    Theorem A is stated without the sentence on factor complexity. Its two positive constants, for the fall
+    of the mean and for the proportion of sites with incorrect children, are given by existence; the proof
+    gives 1/1000 for both. The positive upper limit of that proportion is stated as a positive constant that
+    is reached for infinitely many lengths. The proof of Theorem A is shorter than the paper's: the low
+    factor begins and ends in one fixed way, so that one join is checked and not 51,240; residues modulo 420
+    are repaired by exchanging blocks in the preceding high piece; and only ten blocks are used. Lemma 1
+    does not assume that the letters are distinct or positive. The recurrence of equal columns in Theorem D
+    is stated for the column of the cut 0. Theorem C is stated as two theorems and does not assume T(0) = 0.
+    In its proof the marks are at the heights (2u+1) 2^m, where the paper has (2u+1) m^2. The limit points
+    in Theorem C are those of the means at the row starts with n_0 = 2. Theorem D is stated for the letters
+    as integers, with the rule written out as a function; transitivity refers to the letters that occur in
+    the word. No other divergences are known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic), a separate agent"
+    - "Claude (Anthropic), a second separate agent"
+  notes: >-
+    A separate AI agent that did not write the package compared the definitions and statements of
+    Challenge.lean, and this metadata, with the paper. Its findings were corrected, and it then found no
+    difference beyond those listed here. It did not compile the project and did not read the Lean proofs line
+    by line.
+    A second separate AI agent then read Challenge.lean, this metadata and the README against the paper and
+    found that they agree. It also did not build the project or read the proofs.
+    No person has checked the proof line by line, and there has been no peer review.
+
+alignment:
+  namespace: "Imitations"
+  statements:
+    - source: "Section 1, well known: There is exactly one Kolakoski sequence"
+      lean: "Imitations.existsUnique_isKolakoski"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 2, (2.1): Every letter move is a permutation of the strings of h digits"
+      lean: "Imitations.move_bijective"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 2: Crossing a letter moves the column of a cut by the move of that letter"
+      lean: "Imitations.column_succ"
+      module: "Solution"
+      status: "proved"
+    - source: "Lemma 1: A cyclic order that contains two consecutive integers has transitive moves at every depth"
+      lean: "Imitations.transitive_of_cyclic"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem A, without the sentence on factor complexity: A cube-free binary word with exact rows at almost all heights whose mean keeps falling"
+      lean: "Imitations.theoremA"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem B: There is exactly one word with the cyclic run colours 3, 4, 2, 1, starting with 3"
+      lean: "Imitations.existsUnique_ruleB"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem B: It is a self-reader with transitive moves and omits the allowed factor 21134"
+      lean: "Imitations.theoremB"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem C, first part: For every target T with slopes in [13.8, 15.2] there is a self-reader on 9, 12, 31 with P(x) = T(x) + O(1) and distinct columns"
+      lean: "Imitations.theoremC"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem C, second part: Such a word, for a suitable target, has vanishing changes of the mean and the limit points [14, 15]"
+      lean: "Imitations.theoremC_means"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem D: There is exactly one word that starts with 2 and follows the rule of Theorem D"
+      lean: "Imitations.existsUnique_ruleD"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem D: It is a self-reader with transitive moves, a missing allowed factor, recurring equal columns and no marked square"
+      lean: "Imitations.theoremD"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. The layout and the check scripts come from the Palomar template.

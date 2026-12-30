@@ -1,0 +1,29 @@
+module
+
+public import Imitations.Bands
+public import Imitations.Binary
+public import Imitations.Code
+public import Imitations.CodeData
+public import Imitations.Cubes
+public import Imitations.CyclicColours
+public import Imitations.Density
+public import Imitations.Drift
+public import Imitations.Extend
+public import Imitations.HighPiece
+public import Imitations.Join
+public import Imitations.Main
+public import Imitations.MarkedSquares
+public import Imitations.Means
+public import Imitations.Moves
+public import Imitations.Selection
+public import Imitations.SelfReading
+public import Imitations.Sequence
+public import Imitations.Spelling
+public import Imitations.Stable
+public import Imitations.Stage
+public import Imitations.Start
+public import Imitations.Statement
+public import Imitations.Ternary
+public import Imitations.Tree
+public import Imitations.Words
+public import Imitations.WrongParents

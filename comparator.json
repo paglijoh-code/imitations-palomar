@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Imitations.existsUnique_isKolakoski",
+    "Imitations.move_bijective",
+    "Imitations.column_succ",
+    "Imitations.transitive_of_cyclic",
+    "Imitations.theoremA",
+    "Imitations.existsUnique_ruleB",
+    "Imitations.theoremB",
+    "Imitations.theoremC",
+    "Imitations.theoremC_means",
+    "Imitations.existsUnique_ruleD",
+    "Imitations.theoremD"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
