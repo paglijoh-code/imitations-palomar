@@ -10,7 +10,7 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: paglijoh-code/imitations-palomar
-      commit: 4729664b8a8342a72538547c8a3cddc5103dae6e
+      commit: 71e04f5e5cddba32ec0d7912884f40d850fc74ec
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
       request_id: preflight001
       mode: full
