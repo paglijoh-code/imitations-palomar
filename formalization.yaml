@@ -31,11 +31,12 @@ sources:
   - title: "Sequences that imitate the Kolakoski sequence and what they rule out"
     authors:
       - "Johnny Paglino"
+    id: "hexagon:2701.00632"
     type: "paper"
     relationship: "formalizes"
     note: >-
-      The paper is dated December 2026 and is not published. The author's ORCID is 0009-0004-6768-9612. The
-      author of the paper is also the author of this formalization.
+      The paper is on Hexagon since 1 January 2027. The author's ORCID is 0009-0004-6768-9612. The author of
+      the paper is also the author of this formalization.
     author_endorsement: "participated"
 
 related_formalizations:
